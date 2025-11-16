@@ -4,19 +4,18 @@ Monitor your Claude AI session usage limits directly from the browser toolbar.
 
 ## Features
 
-- **Badge Display**: Shows session (5-hour) usage percentage
-  - Color-coded based on highest usage (session or weekly):
-    - Green: < 50%
-    - Yellow: 50-70%
-    - Orange: 70-90%
-    - Red: > 90%
-  - Hover for tooltip with both session and weekly percentages
+- **Dynamic Icon**: Two vertical bars showing session (5h) and weekly (7d) usage
+  - Color-coded based on consumption rate vs expected usage:
+    - Green: On track (at or up to 10% over expected)
+    - Orange: Warning (10-30% over expected)
+    - Red: Over-consuming (more than 30% over expected)
+  - Hover for tooltip with exact percentages and expected values
 
 - **Popup Panel**: Click the icon to see:
-  - Session (5-hour) usage with reset time
-  - Weekly (7-day) usage with reset time
+  - Session (5-hour) usage with reset time and expected percentage
+  - Weekly (7-day) usage with reset time and expected percentage
   - Opus-only usage limits
-  - Progress bars with color coding
+  - Progress bars with smart color coding
   - Settings panel for organization override
 
 - **Auto-refresh**: Updates every 5 minutes
@@ -36,8 +35,9 @@ Monitor your Claude AI session usage limits directly from the browser toolbar.
 1. Make sure you're logged into [claude.ai](https://claude.ai)
 2. The extension will automatically fetch your usage data
 3. Click the icon to see detailed usage information
-4. The badge shows your session (5h) usage percentage
-5. Hover over the icon to see both session and weekly percentages in a tooltip
+4. The icon shows two bars: left = session (5h), right = weekly (7d)
+5. Colors indicate if you're over-consuming relative to remaining time in the period
+6. Hover over the icon to see exact percentages and expected values
 
 ### Multiple Organizations
 
