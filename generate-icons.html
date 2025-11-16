@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icons</title>
+</head>
+<body>
+  <h1>Claude Usage Monitor - Icon Generator</h1>
+  <p>Right-click and save each canvas as PNG:</p>
+
+  <h3>16x16</h3>
+  <canvas id="icon16" width="16" height="16"></canvas>
+  <br>
+
+  <h3>48x48</h3>
+  <canvas id="icon48" width="48" height="48"></canvas>
+  <br>
+
+  <h3>128x128</h3>
+  <canvas id="icon128" width="128" height="128"></canvas>
+
+  <script>
+    function drawIcon(ctx, size) {
+      // Background
+      ctx.fillStyle = '#D97706';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.15);
+      ctx.fill();
+
+      // Letter C
+      ctx.fillStyle = '#fff';
+      ctx.font = `bold ${size * 0.65}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('C', size / 2, size / 2);
+    }
+
+    const sizes = [16, 48, 128];
+    sizes.forEach(size => {
+      const canvas = document.getElementById(`icon${size}`);
+      const ctx = canvas.getContext('2d');
+      drawIcon(ctx, size);
+    });
+  </script>
+</body>
+</html>

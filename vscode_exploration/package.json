@@ -1,0 +1,72 @@
+{
+  "name": "claude-usage-monitor",
+  "displayName": "Claude Usage Monitor",
+  "description": "Displays Claude AI usage statistics in the VSCode status bar",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Claude Usage Monitor",
+      "properties": {
+        "claudeUsageMonitor.organizationId": {
+          "type": "string",
+          "default": "",
+          "description": "Your Claude organization ID (found in the API URL)"
+        },
+        "claudeUsageMonitor.sessionCookie": {
+          "type": "string",
+          "default": "",
+          "description": "Your Claude session cookie for authentication"
+        },
+        "claudeUsageMonitor.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "description": "How often to refresh usage data (in seconds)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "claudeUsageMonitor.refresh",
+        "title": "Claude Usage: Refresh Now"
+      },
+      {
+        "command": "claudeUsageMonitor.showPanel",
+        "title": "Claude Usage: Show Panel"
+      },
+      {
+        "command": "claudeUsageMonitor.configure",
+        "title": "Claude Usage: Configure Settings"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/roy651/claude-usage-monitor"
+  }
+}
